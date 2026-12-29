@@ -1974,3 +1974,125 @@ html.a11y-nomotion .lineup>span{animation:none;transform:none;opacity:1}
   #press .press__card:first-child{border-inline-start:0;padding-inline-start:0}
   #press .press__card:last-child{padding-inline-end:0}
 }
+
+/* ==========================================================
+   שכבת הלבן.
+   פלטה: ירוק, שחור, לבן. הזהב יורד מהטקסט ונשאר בלוגו בלבד.
+   נבנתה לפי מדידה של fsfp.co.il: רקע לבן, ריווח 100, כותרות כבדות.
+   נטענת אחרונה ולכן גוברת על כל מה שלפניה.
+   ========================================================== */
+
+:root{
+  --ink:#15201A;            /* כמעט שחור, עם נגיעת ירוק */
+  --muted:#5C6660;          /* אפור לטקסט משני */
+  --muted-light:#B9C4BD;
+  --line:rgba(21,32,26,.13);        /* קו שיער ניטרלי במקום זהב */
+  --line-soft:rgba(21,32,26,.07);
+  --tint:#F4F6F4;           /* הגוון היחיד שאינו לבן */
+  --cream:#FFFFFF;
+  --cream-2:#F4F6F4;
+  --cream-3:#EBEFEC;
+  --gold-ink:var(--green);  /* כל מה שהיה זהב בטקסט הופך לירוק */
+  --gold-2:#FFFFFF;
+  --shadow:0 1px 2px rgba(21,32,26,.04),0 12px 32px rgba(21,32,26,.07);
+  --shadow-sm:0 1px 2px rgba(21,32,26,.04),0 6px 16px rgba(21,32,26,.05);
+}
+
+body{background:#fff;color:var(--ink)}
+
+/* ---------- ריווח: 100 למעלה ו-100 למטה, כמו שנמדד ---------- */
+section{padding-block:clamp(56px,7.4vw,100px)}
+@media (max-width:719px){section{padding-block:56px}}
+
+/* המקטע המוטעם היחיד */
+.sec--tint{background:var(--tint);border-block:0}
+
+/* ---------- טיפוגרפיה: ניגוד חד בין כותרת לגוף ---------- */
+h1,h2,h3,h4{color:var(--ink)}
+.shead{max-inline-size:820px}
+.shead__h{font-size:clamp(1.85rem,3.6vw,2.4rem);font-weight:700;
+  line-height:1.14;letter-spacing:-.028em;color:var(--ink)}
+.shead__h b{font-weight:700;color:var(--green)}
+.shead__p{color:var(--muted);font-size:1.02rem;max-inline-size:52ch}
+.dark .shead__h,.dark .shead__h b{color:#fff}
+.dark .shead__p{color:rgba(255,255,255,.72)}
+
+.h-lg,.h-inline,.h-stack{color:var(--ink)}
+.gold-text{color:var(--green)}
+.dark .gold-text{color:#fff}
+
+/* ---------- מסך הפתיחה ---------- */
+.hero__h{font-weight:300;letter-spacing:-.04em}
+.hero .gold-text{color:#fff;font-weight:600}
+.hero__say{color:rgba(255,255,255,.88)}
+
+/* ---------- כפתורים: ירוק מלא, או קו ---------- */
+.btn--primary,.btn--gold{background:var(--green);color:#fff;border:1px solid var(--green)}
+.btn--primary:hover,.btn--gold:hover{background:#0B3A28;border-color:#0B3A28;color:#fff}
+.btn--light{background:#fff;color:var(--green);border:1px solid #fff}
+.btn--light:hover{background:rgba(255,255,255,.88);color:var(--green)}
+.btn--line{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)}
+.btn--line:hover{background:rgba(255,255,255,.12);border-color:#fff;color:#fff}
+.btn--ghost{background:transparent;color:var(--green);border:1px solid var(--line)}
+.btn--ghost:hover{background:var(--tint);border-color:var(--green);color:var(--green)}
+.chip{color:rgba(255,255,255,.9);border-color:rgba(255,255,255,.3);
+  background:rgba(255,255,255,.07)}
+.chip:hover{background:rgba(255,255,255,.18);border-color:#fff;color:#fff}
+
+/* ---------- מקטע כהה ---------- */
+.dark,#process{background:#0E2A1E}
+.dark .lead,.dark p{color:rgba(255,255,255,.76)}
+
+/* ---------- קופסה אחת בלבד: מילוי בהיר, בלי מסגרת ---------- */
+.stepc,.svc-mini,.press__card,.qwall__i,.val,.hub-card,.post,.acc{
+  border-color:var(--line)}
+.steps-g .stepc{background:var(--tint);border:0;border-radius:14px;
+  padding:clamp(20px,2.4vw,26px)}
+.steps-g .stepc:hover{background:#EBEFEC;border:0}
+
+/* ---------- רשימות עריכתיות ---------- */
+.qlist a{color:var(--ink);font-weight:500}
+.qlist a::before{color:var(--green);opacity:.5}
+.qlist a:hover{color:var(--green)}
+.qlist a:hover::before{opacity:1}
+.qlist a::after{border-color:var(--green)}
+
+.mrun{color:var(--ink);font-weight:300}
+.mrun span+span::before{background:var(--green);opacity:.45}
+
+.whylist h3{color:var(--ink)}
+.whylist h3::before{color:var(--green);opacity:.5}
+.whylist p{color:var(--muted)}
+
+#process .steplist>li{border-block-start-color:rgba(255,255,255,.14)}
+#process .steplist>li:last-child{border-block-end-color:rgba(255,255,255,.14)}
+#process .steplist>li::before{color:rgba(255,255,255,.3)}
+#process .steplist p{color:rgba(255,255,255,.74)}
+
+/* ---------- פס הנתונים ---------- */
+.statband{background:#fff;border-block-end:1px solid var(--line)}
+.stats__c dd{color:var(--ink)}
+.stats__c dt{color:var(--muted)}
+
+/* ---------- השירותים ---------- */
+#services .svc-mini__i{color:var(--green);opacity:.55}
+#services .svc-mini:hover .svc-mini__i{opacity:1}
+#services .svc-mini__t b{color:var(--ink)}
+#services .svc-mini:hover .svc-mini__t b{color:var(--green)}
+#services .svc-mini__c{color:var(--green)}
+
+/* ---------- העיתונות ---------- */
+#press .press__o{background:var(--green);color:#fff}
+#press .press__kind{color:var(--muted)}
+#press .press__h{color:var(--ink)}
+#press .press__card:hover .press__h{color:var(--green)}
+#press .press__go{color:var(--green)}
+
+/* ---------- רצועת הגופים ---------- */
+.costrip{border-block-start-color:rgba(255,255,255,.12)}
+
+/* ---------- פרטים קטנים שהיו זהב ---------- */
+.eyebrow,.tag,.arrow-link{color:var(--green)}
+.acc__btn{color:var(--ink)}
+.rule,hr{border-color:var(--line)}
+.footer__disc{color:var(--muted-light)}
