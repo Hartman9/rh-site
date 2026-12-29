@@ -1749,8 +1749,8 @@ html.a11y-nomotion .lineup>span{animation:none;transform:none;opacity:1}
   #about .lead{font-size:1rem;line-height:1.65}
 
   /* קיר השאלות: חמש ראשונות, השאר נפתחות בלחיצה */
-  .qwall>li:nth-child(n+6){display:none}
-  .qwall__cb:checked ~ .qwall>li{display:block}
+  .qlist>li:nth-child(n+6){display:none}
+  .qwall__cb:checked ~ .qlist>li{display:block}
   .qwall__cb:checked ~ .qwall__btn{display:none}
   .qwall__btn{display:flex;align-items:center;justify-content:center;
     min-block-size:46px;margin-block-start:10px;cursor:pointer;
@@ -1758,10 +1758,27 @@ html.a11y-nomotion .lineup>span{animation:none;transform:none;opacity:1}
     border:1px dashed var(--line);border-radius:12px;background:#fff}
   .qwall__cb:focus-visible ~ .qwall__btn{outline:2px solid var(--gold-ink);outline-offset:2px}
 
-  .why__grid{margin-block-start:24px;gap:7px}
-  .why__grid li{padding:13px 15px}
-  .why__grid h3{font-size:1rem}
-  .why__grid p{font-size:.88rem;line-height:1.5;margin-block-start:4px}
+  /* ״למה אני״ כרשימה נפתחת: שש כותרות קצרות, הטקסט נפתח בלחיצה */
+  .why__grid{margin-block-start:20px;gap:0;
+    border-block-start:1px solid var(--line)}
+  .why__grid li{padding:0;border-block-end:1px solid var(--line);background:none}
+  .why__lb{display:flex;align-items:center;justify-content:space-between;gap:12px;
+    min-block-size:52px;padding-block:6px;cursor:pointer}
+  .why__lb h3{font-size:.98rem;line-height:1.35}
+  .why__lb::after{content:"";flex:none;inline-size:9px;block-size:9px;
+    border-inline-end:2px solid var(--gold-ink);border-block-end:2px solid var(--gold-ink);
+    rotate:45deg;translate:0 -2px;transition:rotate .25s var(--ease)}
+  .why__cb:checked ~ .why__lb::after{rotate:-135deg;translate:0 2px}
+  .why__grid p{display:none;font-size:.9rem;line-height:1.6;
+    margin:0;padding-block-end:15px;max-width:none}
+  .why__cb:checked ~ p{display:block}
+  .why__cb:focus-visible ~ .why__lb{outline:2px solid var(--gold-ink);outline-offset:2px}
+
+  .qwall__btn{border:0;border-block-end:1px solid var(--line);border-radius:0;
+    margin-block-start:0;min-block-size:50px;background:none}
+
+  /* כותרות מקטע מהודקות */
+  #services .center .lead,#asking .center .lead{font-size:.96rem;margin-block-start:12px}
 
   /* ״מתי אנשים פונים אליי״: תגיות בשורה במקום רשימה מתמשכת */
   .moments{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;
@@ -1785,3 +1802,175 @@ html.a11y-nomotion .lineup>span{animation:none;transform:none;opacity:1}
 /* כפתור ״עוד שאלות״ קיים רק בנייד */
 .qwall__cb{position:absolute;inline-size:1px;block-size:1px;opacity:0;pointer-events:none}
 .qwall__btn{display:none}
+
+
+/* ==========================================================
+   ״למה אני״: בדסקטופ הכול פתוח, בנייד כל ערך נפתח בלחיצה
+   ========================================================== */
+.why__cb{position:absolute;inline-size:1px;block-size:1px;opacity:0;pointer-events:none}
+.why__lb{display:block}
+
+/* ==========================================================
+   שכבה עריכתית.
+   מבטלת את הקופסה החוזרת ומחליפה אותה בקווי שיער, מספור גדול
+   ויישור לתחילת השורה. נטענת אחרונה ולכן גוברת על הקודמות.
+   ========================================================== */
+
+/* ---------- כותרת מקטע ---------- */
+.shead{margin-block-end:clamp(30px,4vw,48px);max-inline-size:760px}
+.shead__h{font-size:clamp(2.1rem,5.4vw,3.5rem);font-weight:300;line-height:1.03;
+  letter-spacing:-.035em;color:var(--green)}
+.shead__h b{font-weight:600;color:var(--gold-ink)}
+.dark .shead__h{color:#fff}
+.dark .shead__h b{color:var(--gold-2)}
+.shead__p{margin:14px 0 0;max-inline-size:46ch;font-size:1.02rem;line-height:1.7;
+  color:var(--muted)}
+.dark .shead__p{color:var(--muted-light)}
+
+/* ---------- רשימת שאלות ---------- */
+.qlist{list-style:none;margin:0;padding:0;counter-reset:q;
+  border-block-start:1px solid var(--line)}
+@media (min-width:860px){
+  .qlist{columns:2;column-gap:clamp(40px,5vw,72px);border-block-start:0}
+  .qlist>li{break-inside:avoid;border-block-start:1px solid var(--line)}
+}
+.qlist>li{counter-increment:q;border-block-end:1px solid var(--line)}
+@media (min-width:860px){.qlist>li{border-block-end:0}}
+.qlist a{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;
+  gap:16px;padding-block:17px;color:var(--green);font-size:1.04rem;line-height:1.5;
+  font-weight:500;transition:color .25s var(--ease)}
+.qlist a::before{content:counter(q,decimal-leading-zero);font-size:.78rem;
+  font-weight:600;letter-spacing:.08em;color:var(--gold-ink);opacity:.62;
+  font-variant-numeric:tabular-nums;transition:opacity .25s var(--ease)}
+.qlist a::after{content:"";inline-size:16px;block-size:9px;align-self:center;
+  border-block-end:1.5px solid var(--gold-ink);border-inline-start:1.5px solid var(--gold-ink);
+  rotate:45deg;opacity:0;translate:6px 0;
+  transition:opacity .25s var(--ease),translate .25s var(--ease)}
+.qlist a:hover{color:var(--gold-ink)}
+.qlist a:hover::before{opacity:1}
+.qlist a:hover::after{opacity:.9;translate:0 0}
+
+/* ---------- צמתי החיים, כמשפט אחד גדול ---------- */
+.mrun{margin:0;max-inline-size:900px;
+  font-size:clamp(1.35rem,3.4vw,2.05rem);font-weight:300;line-height:1.5;
+  letter-spacing:-.02em;color:var(--green)}
+.mrun span{white-space:nowrap}
+.mrun span+span::before{content:"";display:inline-block;inline-size:5px;block-size:5px;
+  border-radius:50%;background:var(--gold-2);margin-inline:14px;translate:0 -6px}
+
+/* ---------- רשימת הערכים, ממוספרת ---------- */
+.whylist{list-style:none;margin:clamp(30px,4vw,46px) 0 0;padding:0;counter-reset:w;
+  border-block-start:1px solid var(--line)}
+@media (min-width:900px){
+  .whylist{columns:2;column-gap:clamp(44px,5vw,80px);border-block-start:0}
+  .whylist>li{break-inside:avoid;border-block-start:1px solid var(--line)}
+}
+.whylist>li{counter-increment:w;padding-block:clamp(18px,2.4vw,24px);
+  border-block-end:1px solid var(--line)}
+@media (min-width:900px){.whylist>li{border-block-end:0}}
+.whylist h3{margin:0;font-size:clamp(1.06rem,2.2vw,1.2rem);font-weight:600;
+  color:var(--green);letter-spacing:-.02em;line-height:1.3}
+.whylist h3::before{content:counter(w,decimal-leading-zero);display:block;
+  font-size:.74rem;font-weight:600;letter-spacing:.1em;color:var(--gold-ink);
+  opacity:.6;margin-block-end:7px;font-variant-numeric:tabular-nums}
+.whylist p{margin:8px 0 0;font-size:.97rem;line-height:1.68;color:var(--muted);
+  max-inline-size:40ch}
+
+/* ---------- השלבים, מספור גדול על רקע כהה ---------- */
+#process{background:var(--green-deep);border-block:0}
+#process .steplist{list-style:none;margin:0;padding:0;counter-reset:s}
+#process .steplist>li{counter-increment:s;display:grid;gap:4px 24px;
+  grid-template-columns:auto 1fr;align-items:start;
+  padding-block:clamp(20px,2.6vw,28px);
+  border-block-start:1px solid rgba(216,190,134,.18)}
+#process .steplist>li:last-child{border-block-end:1px solid rgba(216,190,134,.18)}
+#process .steplist>li::before{content:counter(s,decimal-leading-zero);
+  grid-row:1/3;font-size:clamp(1.9rem,5vw,3.1rem);font-weight:200;line-height:.9;
+  color:rgba(216,190,134,.42);font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+#process .steplist h3{margin:0;font-size:clamp(1.1rem,2.3vw,1.3rem);font-weight:600;
+  color:#fff;letter-spacing:-.02em}
+#process .steplist p{margin:6px 0 0;font-size:.97rem;line-height:1.7;
+  color:var(--muted-light);max-inline-size:52ch}
+#process .shead{margin-block-end:clamp(26px,3.4vw,38px)}
+#process .pcta{margin-block-start:clamp(26px,3.4vw,36px)}
+
+/* ---------- העיתונות, בלי מסגרות ---------- */
+.press{border-block-start:1px solid var(--line)}
+.press__card{background:none;border:0;border-radius:0;box-shadow:none;
+  border-block-end:1px solid var(--line);padding:clamp(18px,2.4vw,24px) 0}
+@media (min-width:860px){
+  .press__card{border-block-end:0;border-inline-start:1px solid var(--line);
+    padding-inline:clamp(20px,2.4vw,30px)}
+  .press__card:first-child{border-inline-start:0;padding-inline-start:0}
+}
+.press__card:hover{background:none;transform:none;box-shadow:none}
+.press__card:hover .press__h{color:var(--gold-ink)}
+.press__h{transition:color .25s var(--ease)}
+
+/* ---------- בנייד ---------- */
+@media (max-width:719px){
+  .shead{margin-block-end:24px}
+  .shead__p{font-size:.96rem;margin-block-start:10px}
+  .qlist a{padding-block:14px;font-size:.97rem;gap:12px}
+  .mrun{font-size:1.2rem;line-height:1.55}
+  .mrun span+span::before{margin-inline:10px}
+
+  /* הערכים נפתחים בלחיצה, כפי שהוגדר בשכבה הקודמת */
+  .whylist{margin-block-start:20px;border-block-start:1px solid var(--line)}
+  .whylist>li{padding-block:0;border-block-end:1px solid var(--line)}
+  .whylist h3::before{display:inline;margin:0 0 0 10px;font-size:.72rem}
+  .whylist .why__lb{display:flex;align-items:center;justify-content:space-between;
+    gap:12px;min-block-size:54px;padding-block:7px;cursor:pointer}
+  .whylist .why__lb::after{content:"";flex:none;inline-size:9px;block-size:9px;
+    border-inline-end:2px solid var(--gold-ink);border-block-end:2px solid var(--gold-ink);
+    rotate:45deg;translate:0 -2px;transition:rotate .25s var(--ease)}
+  .whylist .why__cb:checked ~ .why__lb::after{rotate:-135deg;translate:0 2px}
+  .whylist p{display:none;padding-block-end:16px;margin:0}
+  .whylist .why__cb:checked ~ p{display:block}
+
+  #process .steplist>li{gap:2px 14px}
+}
+
+/* הכותרת לא נשברת: המילה בזהב נשארת באותה שורה */
+.shead__h b{display:inline}
+
+/* ---------- השירותים: רשת קווים, לא כרטיסים ---------- */
+#services .svc-minis{gap:0;border-block-start:1px solid var(--line)}
+@media (min-width:720px){
+  #services .svc-minis{column-gap:clamp(40px,5vw,72px);row-gap:0}
+  #services .svc-minis>*:last-child:nth-child(odd){grid-column:auto}
+}
+#services .svc-mini{background:none;border:0;border-radius:0;box-shadow:none;
+  border-block-end:1px solid var(--line);
+  padding:clamp(20px,2.6vw,26px) 0;align-items:flex-start;gap:18px}
+#services .svc-mini:hover{background:none;border-color:var(--line);
+  transform:none;box-shadow:none}
+#services .svc-mini__i{background:none;border:0;inline-size:auto;block-size:auto;
+  color:var(--gold-ink);opacity:.75;margin-block-start:3px;
+  transition:opacity .25s var(--ease)}
+#services .svc-mini__i svg{inline-size:26px;block-size:26px;width:26px;height:26px}
+#services .svc-mini:hover .svc-mini__i{background:none;color:var(--gold-ink);opacity:1}
+#services .svc-mini__t b{font-size:clamp(1.1rem,2.3vw,1.28rem);font-weight:600;
+  letter-spacing:-.025em;transition:color .25s var(--ease)}
+#services .svc-mini:hover .svc-mini__t b{color:var(--gold-ink)}
+#services .svc-mini__t>span{margin-block-start:6px;font-size:.95rem;line-height:1.65;
+  max-inline-size:38ch}
+#services .svc-mini__c{align-self:center}
+
+/* העיתונות: עמודות מופרדות בקו, בלי קופסאות */
+#press .press{gap:0;border-block-start:1px solid var(--line)}
+@media (min-width:820px){#press .press{grid-template-columns:repeat(3,1fr)}}
+#press .press__card{background:none;border:0;border-radius:0;box-shadow:none;
+  border-block-end:1px solid var(--line);padding:clamp(20px,2.6vw,26px) 0;gap:10px}
+#press .press__card::after{display:none}
+#press .press__card:hover{background:none;transform:none;box-shadow:none;
+  border-color:var(--line)}
+#press .press__card:hover .press__h{color:var(--gold-ink)}
+#press .press__h{transition:color .25s var(--ease);font-size:1.02rem;line-height:1.5}
+#press .press__o{border-radius:7px}
+@media (min-width:820px){
+  #press .press__card{border-block-end:0;border-inline-start:1px solid var(--line);
+    padding-inline:clamp(22px,2.6vw,34px)}
+  #press .press__card:first-child{border-inline-start:0;padding-inline-start:0}
+  #press .press__card:last-child{padding-inline-end:0}
+}
