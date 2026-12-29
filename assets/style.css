@@ -1608,6 +1608,10 @@ html.js .hero__bg span{
 .hero .wrap{position:relative;z-index:3}
 
 /* בלי JS, או כשביקשו לעצור תנועה: הפריים הראשון בלבד */
+/* רקע קבוע: תמונה אחת, בלי החלפה ובלי זום */
+.hero__bg--still span,
+html.js .hero__bg--still span{opacity:1;animation:none;transform:none}
+
 html:not(.js) .hero__bg span:first-child{opacity:1}
 html.a11y-nomotion .hero__bg span{animation:none}
 html.a11y-nomotion .hero__bg span:first-child{opacity:1}
@@ -1711,3 +1715,73 @@ html.a11y-nomotion .lineup>span{animation:none;transform:none;opacity:1}
 .btn--portal:hover{background:var(--cream-3);border-color:var(--green);color:var(--green)}
 
 .btn--block{inline-size:100%}
+
+/* ==========================================================
+   קיצורי הדרך מתחת לכותרת
+   ========================================================== */
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;
+  margin-block-start:clamp(20px,3vw,28px)}
+.chip{display:inline-flex;align-items:center;min-block-size:34px;
+  padding:0 14px;border-radius:999px;font-size:.84rem;font-weight:500;
+  color:rgba(255,255,255,.92);border:1px solid rgba(255,255,255,.26);
+  background:rgba(255,255,255,.06);backdrop-filter:blur(2px);
+  transition:background .25s var(--ease),border-color .25s var(--ease)}
+.chip:hover{background:rgba(216,190,134,.2);border-color:var(--gold-2);color:#fff}
+
+/* ==========================================================
+   נייד: אותו תוכן, פחות גלילה
+   ========================================================== */
+@media (max-width:719px){
+  section{padding-block:46px}
+
+  /* ארבעת הנתונים כרשת 2x2 במקום ארבע שורות */
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stats>div{border-inline-start:1px solid var(--line);padding:18px 12px;
+    min-block-size:0;text-align:center}
+  .stats>div:nth-child(odd){border-inline-start:0}
+  .stats>div:nth-last-child(-n+2){border-block-end:0}
+  .stats__c dd{font-size:.95rem;line-height:1.25}
+  .stats__c dt{font-size:.74rem;line-height:1.35;margin-block-start:4px}
+
+  /* הפסקה על הגב המקצועי מופיעה גם בפוטר ובעמוד אודות */
+  #about .about__grid > div:last-child > p.lead:nth-of-type(3){display:none}
+  #about .portrait{max-inline-size:230px;margin-inline:auto}
+  #about .lead{font-size:1rem;line-height:1.65}
+
+  /* קיר השאלות: חמש ראשונות, השאר נפתחות בלחיצה */
+  .qwall>li:nth-child(n+6){display:none}
+  .qwall__cb:checked ~ .qwall>li{display:block}
+  .qwall__cb:checked ~ .qwall__btn{display:none}
+  .qwall__btn{display:flex;align-items:center;justify-content:center;
+    min-block-size:46px;margin-block-start:10px;cursor:pointer;
+    font-size:.92rem;font-weight:600;color:var(--green);
+    border:1px dashed var(--line);border-radius:12px;background:#fff}
+  .qwall__cb:focus-visible ~ .qwall__btn{outline:2px solid var(--gold-ink);outline-offset:2px}
+
+  .why__grid{margin-block-start:24px;gap:7px}
+  .why__grid li{padding:13px 15px}
+  .why__grid h3{font-size:1rem}
+  .why__grid p{font-size:.88rem;line-height:1.5;margin-block-start:4px}
+
+  /* ״מתי אנשים פונים אליי״: תגיות בשורה במקום רשימה מתמשכת */
+  .moments{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;
+    margin-block-start:18px}
+  .moments li{padding:7px 13px;border-radius:999px;border:1px solid var(--line);
+    background:#fff;font-size:.83rem;line-height:1.2}
+  .moments li::before{display:none}
+
+  /* כרטיסי העיתונות, קומפקטיים */
+  .press__card{padding:15px 16px}
+  .press__h{font-size:.95rem;line-height:1.4}
+  .press__meta{font-size:.78rem}
+
+  .fp-row__i img{max-block-size:210px;object-fit:cover}
+  .steps-g{gap:8px}
+  .moments li{font-size:.86rem}
+  .costrip{padding-block:13px}
+  .costrip img{block-size:21px}
+}
+
+/* כפתור ״עוד שאלות״ קיים רק בנייד */
+.qwall__cb{position:absolute;inline-size:1px;block-size:1px;opacity:0;pointer-events:none}
+.qwall__btn{display:none}
