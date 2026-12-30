@@ -487,6 +487,8 @@
     var dn = $('#donut');
     dn.style.setProperty('--share', depShare + '%');
     dn.setAttribute('aria-label', 'הפקדות ' + depShare + '% מול רווח מצטבר ' + (100 - depShare) + '%');
+    var sh = $('#o-share');
+    if (sh) sh.textContent = (100 - depShare) + '%';
   }
 
   var W = { tot: $('#w-tot'), mon: $('#w-mon'), rate: $('#w-rate'), fee: $('#w-fee'), infl: $('#w-infl') };
