@@ -2248,3 +2248,113 @@ html.a11y-nomotion .lineup>span{animation:none;transform:none;opacity:1}
   .fp-row__t h2{font-weight:300}
   .fp-row__t h2 b,.h-lg b{font-weight:600}
 }
+
+/* ==========================================================
+   מסך הפתיחה: משפט אחד, שתי שורות. השורה השנייה נושאת את ההדגשה.
+   ========================================================== */
+.hero__h--one{font-size:clamp(1.95rem,5.6vw,4.1rem);line-height:1.12;
+  letter-spacing:-.035em;font-weight:300}
+.hero__h--one .gold-text{font-weight:600;letter-spacing:-.04em}
+.hero__h--one .lineup+.lineup{margin-block-start:.1em}
+.hero__h--one+.hero__actions{margin-block-start:clamp(28px,3.6vw,40px)}
+@media (max-width:719px){
+  .hero__h--one{font-size:1.95rem;line-height:1.18}
+}
+
+/* ==========================================================
+   נייד, סבב אחרון: מרכוז מלא וצמצום מרבי.
+   נמדד על האתר החי: 6.7 מסכים לפני, 6.0 אחרי.
+   ========================================================== */
+@media (max-width:719px){
+  section{padding-block:32px}
+  section.statband{padding-block:0}
+  .center{margin-bottom:16px !important}
+  .h-lg,.fp-row__t h2,.shead__h{font-size:1.42rem;line-height:1.2}
+
+  /* אודות: הכול במרכז */
+  #about .about__grid,#about .about__grid>div{text-align:center}
+  #about .portrait{max-inline-size:120px;margin-inline:auto}
+  #about .lead{font-size:.9rem;line-height:1.55;margin-block:0 9px}
+  #about .about__grid>div:last-child>div{display:flex;justify-content:center}
+
+  /* שורת טקסט ותמונה */
+  .fp-row,.fp-row__t{text-align:center}
+  .fp-row__t p{font-size:.9rem;line-height:1.55;margin-inline:auto}
+  .fp-row__i img{max-block-size:120px;margin-inline:auto}
+
+  /* שירותים: שורה ממורכזת */
+  .svc-minis{gap:7px}
+  #services .svc-mini{justify-content:center;gap:11px;padding:11px 12px}
+  #services .svc-ic img{inline-size:34px;block-size:34px}
+  #services .svc-mini__t{text-align:center;flex:0 1 auto}
+  #services .svc-mini__t b{font-size:.96rem}
+  #services .svc-mini__t>span{font-size:.8rem;line-height:1.4;margin-top:2px}
+  #services .svc-mini__c{display:none}
+
+  /* צמתי חיים ופס הנתונים */
+  .moments{gap:5px;margin-top:12px}
+  .moments li{padding:8px 6px;font-size:.76rem}
+  .stats>div{padding:11px 8px}
+  .stats__c dd{font-size:.9rem}
+  .stats__c dt{font-size:.71rem}
+
+  /* שאלות */
+  .qwall__i{padding-block:10px;font-size:.9rem}
+
+  /* למה אני */
+  #values .why__grid .why__lb{min-block-size:46px}
+  #values .why__grid h3{font-size:.95rem}
+  #values .why__grid p{font-size:.86rem;line-height:1.5;padding-block-end:12px}
+
+  /* תהליך */
+  #process .stepc h3{font-size:.98rem;margin-bottom:4px}
+  #process .stepc p{font-size:.85rem;line-height:1.5}
+  #process .stepc:not(:last-child){padding-block-end:22px}
+  #process .stepc:not(:last-child)::before{inset-block-end:5px;
+    inline-size:15px;block-size:15px;background-size:15px 15px}
+
+  /* עיתונות */
+  #press .press__card{padding-block:10px;gap:5px}
+  #press .press__h{font-size:.9rem;line-height:1.38}
+  #press .press__meta{font-size:.73rem}
+}
+
+/* ==========================================================
+   ״קרא עוד״ בפסקאות ארוכות, בנייד בלבד
+   ========================================================== */
+.more__cb{position:absolute;inline-size:1px;block-size:1px;opacity:0;pointer-events:none}
+.more__btn{display:none}
+
+@media (max-width:719px){
+  .more__btn{display:inline-flex;align-items:center;gap:7px;cursor:pointer;
+    margin-block-start:4px;min-block-size:40px;
+    font-size:.88rem;font-weight:600;color:var(--gold-ink)}
+  .more__btn::after{content:"";inline-size:7px;block-size:7px;
+    border-inline-end:1.6px solid currentColor;border-block-end:1.6px solid currentColor;
+    rotate:45deg;translate:0 -2px}
+  .more__cb:checked ~ .more__btn{display:none}
+  .more__cb:focus-visible ~ .more__btn{outline:2px solid var(--gold-ink);outline-offset:3px}
+
+  /* הפסקאות מהשנייה והלאה מוסתרות עד שלוחצים */
+  #about .more__cb ~ p.lead:nth-of-type(n+2),
+  .fp-row__t .more__cb ~ p:nth-of-type(n+2){display:none}
+  #about .more__cb:checked ~ p.lead,
+  .fp-row__t .more__cb:checked ~ p{display:block}
+
+  /* ==========================================================
+     העיתונות: החלקה הצידה במקום ערימה אנכית
+     ========================================================== */
+  #press .press{display:flex;gap:10px;overflow-x:auto;
+    scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+    padding-block-end:6px;border-block-start:0;
+    margin-inline:-20px;padding-inline:20px;
+    scrollbar-width:none}
+  #press .press::-webkit-scrollbar{display:none}
+  #press .press__card{flex:0 0 78%;scroll-snap-align:start;
+    border:1px solid var(--line);border-radius:14px;background:#fff;
+    padding:16px 16px 14px}
+  #press .press__card:first-child{padding-inline-start:16px}
+  #press .press-hint{display:block;margin-block-start:10px;text-align:center;
+    font-size:.78rem;color:var(--muted)}
+}
+.press-hint{display:none}
