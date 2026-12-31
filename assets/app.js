@@ -640,6 +640,61 @@
     toastTimer = setTimeout(function () { toast.classList.remove('is-on'); }, 3200);
   });
 
+  /* ================= קוקיז ואנליטיקס =================
+     הסקריפט של גוגל נטען רק אחרי הסכמה מפורשת. בלי הסכמה
+     לא נטען דבר ולא נשמר שום מזהה. */
+  var GA_ID = 'G-QM3S08QS78';
+  var CK = 'rh-consent';
+
+  function loadGA() {
+    if (window.__gaLoaded) return;
+    window.__gaLoaded = true;
+    var sc = document.createElement('script');
+    sc.async = true;
+    sc.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(sc);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', GA_ID, { anonymize_ip: true });
+  }
+
+  function clearGA() {
+    document.cookie.split(';').forEach(function (c) {
+      var n = c.split('=')[0].trim();
+      if (n.indexOf('_ga') === 0 || n === '_gid') {
+        document.cookie = n + '=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/';
+        document.cookie = n + '=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;domain=.' + location.hostname;
+      }
+    });
+  }
+
+  (function cookieBar() {
+    var bar = document.getElementById('ck-bar');
+    var saved = store.get(CK);
+    if (saved === 'yes') { loadGA(); }
+    if (!saved && bar) { setTimeout(function () { bar.classList.add('is-on'); }, 900); }
+    if (!bar) return;
+
+    function decide(v) {
+      store.set(CK, v);
+      bar.classList.remove('is-on');
+      if (v === 'yes') loadGA(); else clearGA();
+    }
+    var yes = bar.querySelector('[data-ck="yes"]');
+    var no = bar.querySelector('[data-ck="no"]');
+    if (yes) yes.addEventListener('click', function () { decide('yes'); });
+    if (no) no.addEventListener('click', function () { decide('no'); });
+
+    // קישור בפוטר שמאפשר לשנות את הבחירה בכל רגע
+    document.querySelectorAll('[data-ck-reopen]').forEach(function (el) {
+      el.addEventListener('click', function (e) {
+        e.preventDefault();
+        bar.classList.add('is-on');
+      });
+    });
+  })();
+
   /* ================= boot ================= */
   observeAll(); onScroll();
   window.addEventListener('load', observeAll);

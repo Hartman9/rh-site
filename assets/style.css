@@ -2770,21 +2770,9 @@ html.a11y-nomotion .lineup>span{animation:none;transform:none;opacity:1}
    ========================================================== */
 
 /* ---- כפתור וואטסאפ צף. רק בנייד ---- */
-.wa-fab{display:none}
 @media (max-width:719px){
-  .wa-fab{position:fixed;z-index:60;inset-block-end:18px;right:16px;
-    inline-size:56px;block-size:56px;border-radius:50%;
-    display:grid;place-items:center;color:#fff;
-    background:linear-gradient(140deg,#1C6244,#114E36);
-    box-shadow:0 6px 18px rgba(17,78,54,.34),0 2px 6px rgba(17,78,54,.2);
-    transition:transform .25s var(--ease)}
-  .wa-fab svg{inline-size:28px;block-size:28px}
-  .wa-fab:active{transform:scale(.94)}
-  /* שני הכפתורים הגדולים יורדים מההירו */
   .hero .hero__actions{display:none}
   .hero__h--one+.hero__actions{margin:0}
-  /* מקום לכפתור הצף מעל הפוטר */
-  .footer{padding-block-end:84px}
 }
 
 /* ---- רצועת האישורים: קומפקטית ושקטה ---- */
@@ -2948,10 +2936,95 @@ html.a11y-nomotion .lineup>span{animation:none;transform:none;opacity:1}
   .a11y-panel{inset-block-end:84px}
 }
 @media (max-width:719px){
-  .wa-fab{inset-block-end:18px;right:auto;inset-inline-start:18px;
-    inline-size:56px;block-size:56px;z-index:130;
-    background:var(--gold-grad);color:var(--green-deep);
-    border:2px solid rgba(255,255,255,.55);
-    box-shadow:var(--shadow)}
-  .wa-fab svg{inline-size:28px;block-size:28px}
+.ck-bar{position:fixed;z-index:140;inset-block-end:18px;
+  inset-inline-start:50%;translate:50% 0;
+  inline-size:min(620px,calc(100vw - 32px));
+  background:#fff;border:1px solid var(--line);border-radius:18px;
+  box-shadow:var(--shadow);padding:18px 20px;
+  display:none;align-items:center;gap:16px}
+.ck-bar.is-on{display:flex;animation:ckIn .45s var(--ease) both}
+@keyframes ckIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.ck-bar__t{margin:0;flex:1;font-size:.84rem;line-height:1.55;color:var(--muted)}
+.ck-bar__t a{color:var(--gold-ink);text-decoration:underline;
+  text-underline-offset:2px;font-weight:600}
+.ck-bar__btns{display:flex;flex-direction:column;gap:8px;flex:none}
+.ck-bar .btn--sm{padding:9px 18px;font-size:.84rem;white-space:nowrap;
+  min-inline-size:118px;justify-content:center}
+@media (max-width:719px){
+  .ck-bar{inset-block-end:18px;flex-direction:column;align-items:stretch;
+    gap:12px;padding:15px 16px;border-radius:14px}
+  .ck-bar__t{font-size:.78rem;line-height:1.5}
+  .ck-bar__btns{flex-direction:row}
+  .ck-bar .btn--sm{flex:1;min-inline-size:0;font-size:.8rem;padding:10px 10px}
+}
+
+/* ==========================================================
+   הגדלת טיפוגרפיה לקריאוּת. הקהל מבוגר יותר, והברירת מחדל
+   צריכה להיות נוחה בלי להיעזר בתפריט הנגישות
+   ========================================================== */
+
+/* ---- דסקטופ: גוף הטקסט והמשניים ---- */
+@media (min-width:720px){
+  .lead{font-size:1.1rem;line-height:1.68}
+  .prose p,.prose li{font-size:1.06rem;line-height:1.75}
+  .fp-row__t p{font-size:1.06rem;line-height:1.7}
+  #values .why__grid p{font-size:1.02rem;line-height:1.65}
+  #process .stepc p{font-size:1rem;line-height:1.7}
+  #press .press__h{font-size:1.04rem;line-height:1.45}
+  #press .press__kind,#press .press__meta{font-size:.9rem}
+  .stats__c dt{font-size:.92rem}
+  .moments--panel li{font-size:1.06rem}
+  .qwall__i{font-size:1.06rem}
+  .tag,.crumbs{font-size:.9rem}
+  .footer a,.footer li,.footer p{font-size:.98rem}
+}
+
+/* ---- נייד: כל המדרג עולה מדרגה ---- */
+@media (max-width:719px){
+  .lead,.fp-row__t p,.prose p,.prose li{font-size:15px;line-height:1.62}
+  .h-lg,.fp-row__t h2,.shead__h,.prose h2{font-size:27px;line-height:1.2}
+  h1.h-xl,.hero__h--one{font-size:31px;line-height:1.16}
+  .hero__sub{font-size:1.02rem;line-height:1.55}
+  #about .lead{font-size:15px;line-height:1.6;margin-block:0 9px}
+
+  /* רצועת האישורים */
+  .stats__c dd{font-size:14px}
+  .stats__c dt{font-size:12px;line-height:1.3}
+
+  /* לוח הצמתים */
+  .moments--panel li{font-size:.92rem}
+
+  /* רשימת השירותים */
+  #services .svc-mini__t b{font-size:16.5px}
+  #services .svc-mini__t>span{font-size:13.5px;line-height:1.45}
+
+  /* למה אני */
+  #values .why__grid .why__lb h3{font-size:16px}
+  #values .why__grid p{font-size:13.5px;line-height:1.55}
+
+  /* איך זה עובד */
+  #process .stepc h3{font-size:16.5px}
+  #process .stepc p{font-size:14px;line-height:1.55}
+
+  /* שאלות נפוצות ועיתונות */
+  .qwall__i{font-size:15px;line-height:1.4}
+  #press .press__h{font-size:15px;line-height:1.42}
+  #press .press__kind,#press .press__meta{font-size:12.5px}
+
+  /* כפתורים, תגיות וקישורים */
+  .btn{font-size:15px}
+  .chip{font-size:13.5px}
+  .tag{font-size:12.5px}
+  .more__btn,.qwall__btn{font-size:14.5px}
+  .ck-bar__t{font-size:.84rem;line-height:1.55}
+  .footer a,.footer li,.footer p{font-size:14px}
+}
+
+/* התמונה האישית גדולה יותר */
+@media (max-width:719px){
+  #about .portrait{max-inline-size:240px}
+}
+@media (min-width:900px){
+  .about__grid{grid-template-columns:1.05fr 1fr;gap:54px}
+  #about .portrait{max-inline-size:none}
 }
