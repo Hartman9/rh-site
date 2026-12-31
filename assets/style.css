@@ -2935,7 +2935,6 @@ html.a11y-nomotion .lineup>span{animation:none;transform:none;opacity:1}
   .a11y-btn{inset-block-end:18px}
   .a11y-panel{inset-block-end:84px}
 }
-@media (max-width:719px){
 .ck-bar{position:fixed;z-index:140;inset-block-end:18px;
   inset-inline-start:50%;translate:50% 0;
   inline-size:min(620px,calc(100vw - 32px));
