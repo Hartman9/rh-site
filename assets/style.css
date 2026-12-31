@@ -23,7 +23,7 @@ html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 16px);-webkit
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 body{margin:0;direction:rtl;
-  font-family:"IBM Plex Sans Hebrew","Heebo","Segoe UI",system-ui,sans-serif;
+  font-family:"IBM Plex Sans Hebrew","Segoe UI",system-ui,sans-serif;
   font-weight:400;font-size:1rem;line-height:1.6;color:var(--ink);background:var(--cream);
   overflow-x:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 img{max-width:100%;display:block;border:0}
@@ -986,8 +986,7 @@ a.post:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .hub-card__badge svg{inline-size:21px;block-size:21px}
 .hub-card--lg:hover .hub-card__badge{background:var(--gold);border-color:var(--gold-ink);color:var(--green-deep)}
 .hub-card__over{position:absolute;z-index:2;inset-inline:22px;inset-block-end:20px}
-.hub-card__over h3{margin:0;color:#fff;font-family:"Heebo","IBM Plex Sans Hebrew",system-ui,sans-serif;
-  font-weight:800;font-size:clamp(1.45rem,3.1vw,1.8rem);letter-spacing:-.035em;line-height:1.16;
+.hub-card__over h3{margin:0;color:#fff;font-weight:700;font-size:clamp(1.45rem,3.1vw,1.8rem);letter-spacing:-.035em;line-height:1.16;
   text-shadow:0 2px 22px rgba(6,26,18,.5)}
 .hub-card--lg:hover .hub-card__over h3{color:#fff}
 .hub-card--lg .hub-card__b{padding:20px 24px 22px;gap:12px}
@@ -1235,7 +1234,7 @@ p,li,dd,h1,h2,h3,h4,blockquote,figcaption,.lead,.tbl td,.tbl th{overflow-wrap:br
 .qwall__i::before{content:"?";position:absolute;inset-inline-start:16px;inset-block-start:50%;
   translate:0 -50%;inline-size:26px;block-size:26px;border-radius:50%;display:grid;
   place-items:center;background:rgba(181,153,94,.16);color:var(--gold-ink);
-  font-size:.86rem;font-weight:700;font-family:"Heebo",sans-serif}
+  font-size:.86rem;font-weight:700}
 .qwall__i:hover{border-color:var(--gold-ink);transform:translateY(-2px);box-shadow:var(--shadow-sm)}
 @media (max-width:560px){.qwall__i{font-size:.96rem;padding:14px 46px 14px 16px}}
 
@@ -1277,7 +1276,7 @@ p,li,dd,h1,h2,h3,h4,blockquote,figcaption,.lead,.tbl td,.tbl th{overflow-wrap:br
 .hubrow:hover .hubrow__i img{transform:scale(1.03)}
 .hubrow__i::after{content:"";position:absolute;inset:0;
   background:linear-gradient(to top,rgba(11,36,26,.26),transparent 55%);pointer-events:none}
-.hubrow__n{display:block;font-family:"Heebo",sans-serif;font-size:.84rem;font-weight:800;
+.hubrow__n{display:block;font-size:.84rem;font-weight:700;
   letter-spacing:.14em;color:var(--gold-ink);margin-block-end:14px;font-variant-numeric:tabular-nums}
 .hubrow__t h3{font-size:clamp(1.6rem,3.8vw,2.3rem);font-weight:700;color:var(--green);
   letter-spacing:-.03em;line-height:1.16;margin-block-end:16px}
@@ -1766,9 +1765,9 @@ html.a11y-nomotion .lineup>span{animation:none;transform:none;opacity:1}
     min-block-size:52px;padding-block:6px;cursor:pointer}
   .why__lb h3{font-size:.98rem;line-height:1.35}
   .why__lb::after{content:"";flex:none;inline-size:9px;block-size:9px;
-    border-inline-end:2px solid var(--gold-ink);border-block-end:2px solid var(--gold-ink);
-    rotate:45deg;translate:0 -2px;transition:rotate .25s var(--ease)}
-  .why__cb:checked ~ .why__lb::after{rotate:-135deg;translate:0 2px}
+    border-left:2px solid var(--gold-ink);border-bottom:2px solid var(--gold-ink);
+    rotate:-45deg;translate:0 -2px;transition:rotate .25s var(--ease)}
+  .why__cb:checked ~ .why__lb::after{rotate:135deg;translate:0 2px}
   .why__grid p{display:none;font-size:.9rem;line-height:1.6;
     margin:0;padding-block-end:15px;max-width:none}
   .why__cb:checked ~ p{display:block}
@@ -1798,7 +1797,7 @@ html.a11y-nomotion .lineup>span{animation:none;transform:none;opacity:1}
   .press__h{font-size:.95rem;line-height:1.4}
   .press__meta{font-size:.78rem}
 
-  .fp-row__i img{max-block-size:210px;object-fit:cover}
+
   .steps-g{gap:8px}
   .moments li{font-size:.86rem}
   .costrip{padding-block:13px}
@@ -2127,9 +2126,9 @@ html.a11y-nomotion .lineup>span{animation:none;transform:none;opacity:1}
   min-block-size:30px}
 .calc__disc summary::-webkit-details-marker{display:none}
 .calc__disc summary::after{content:"";inline-size:7px;block-size:7px;
-  border-inline-end:1.6px solid currentColor;border-block-end:1.6px solid currentColor;
-  rotate:45deg;translate:0 -2px;transition:rotate .25s var(--ease)}
-.calc__disc[open] summary::after{rotate:-135deg;translate:0 2px}
+  border-left:1.6px solid currentColor;border-bottom:1.6px solid currentColor;
+  rotate:-45deg;translate:0 -2px;transition:rotate .25s var(--ease)}
+.calc__disc[open] summary::after{rotate:135deg;translate:0 2px}
 .calc__disc p{margin:8px 0 0;font-size:.78rem;line-height:1.6;
   color:rgba(255,255,255,.62)}
 
@@ -2203,7 +2202,7 @@ html.a11y-nomotion .lineup>span{animation:none;transform:none;opacity:1}
 
   /* שורת טקסט ותמונה */
   .fp-row{gap:16px}
-  .fp-row__i img{max-block-size:150px}
+
   .fp-row__t p{font-size:.94rem;line-height:1.6}
 
   /* שאלות */
@@ -2280,7 +2279,7 @@ html.a11y-nomotion .lineup>span{animation:none;transform:none;opacity:1}
   /* שורת טקסט ותמונה */
   .fp-row,.fp-row__t{text-align:center}
   .fp-row__t p{font-size:.9rem;line-height:1.55;margin-inline:auto}
-  .fp-row__i img{max-block-size:120px;margin-inline:auto}
+
 
   /* שירותים: שורה ממורכזת */
   .svc-minis{gap:7px}
@@ -2330,8 +2329,8 @@ html.a11y-nomotion .lineup>span{animation:none;transform:none;opacity:1}
     margin-block-start:4px;min-block-size:40px;
     font-size:.88rem;font-weight:600;color:var(--gold-ink)}
   .more__btn::after{content:"";inline-size:7px;block-size:7px;
-    border-inline-end:1.6px solid currentColor;border-block-end:1.6px solid currentColor;
-    rotate:45deg;translate:0 -2px}
+    border-left:1.6px solid currentColor;border-bottom:1.6px solid currentColor;
+    rotate:-45deg;translate:0 -2px}
   .more__cb:checked ~ .more__btn{display:none}
   .more__cb:focus-visible ~ .more__btn{outline:2px solid var(--gold-ink);outline-offset:3px}
 
@@ -2358,3 +2357,409 @@ html.a11y-nomotion .lineup>span{animation:none;transform:none;opacity:1}
     font-size:.78rem;color:var(--muted)}
 }
 .press-hint{display:none}
+
+/* ==========================================================
+   נייד: הכותרת חייבת לפנות את סרגל הניווט הצף
+   ========================================================== */
+@media (max-width:719px){
+  header.hero{padding-block-start:calc(var(--nav-h) + 18px)}
+  /* קיצורי הדרך: בלי קווים מפרידים כשהשורה נשברת */
+  .chip+.chip::before{display:none}
+  .chips{gap:8px 18px}
+}
+
+/* ==========================================================
+   ״מה זה תכנון פיננסי״ בלי תמונה: טור אחד ממורכז
+   ========================================================== */
+.fp-row--solo{display:block;max-inline-size:760px;margin-inline:auto;text-align:center}
+.fp-row--solo .fp-row__t{max-inline-size:none}
+.fp-row--solo .fp-row__t p{margin-inline:auto}
+
+/* ==========================================================
+   נייד: הלוגו במרכז הסרגל וגדול יותר, התמונה האישית גדולה יותר
+   ========================================================== */
+@media (max-width:719px){
+  .nav__bar{position:relative;justify-content:center;padding-inline:8px}
+  .brand{flex:0 1 auto;justify-content:center;gap:10px;
+    margin-inline:auto;max-inline-size:calc(100% - 104px)}
+  .brand__mark{inline-size:46px}
+  .brand__word{max-block-size:38px;inline-size:auto}
+  .burger{position:absolute;left:10px;top:50%;translate:0 -50%;margin:0}
+
+  /* התמונה האישית גדולה יותר */
+  #about .portrait{max-inline-size:200px}
+
+  /* מלל יעיל יותר: שורות צפופות יותר ופחות מרווח בין פסקאות */
+  .lead,.fp-row__t p,.prose p{line-height:1.5}
+  #about .lead{font-size:.9rem;margin-block:0 7px}
+  .fp-row__t p{font-size:.9rem;margin-block:0 7px}
+  .fp-row__t p+p{margin-block-start:7px}
+  .svc-mini__t>span,.moments li,#press .press__h{letter-spacing:-.01em}
+  #process .stepc p{line-height:1.45}
+  #values .why__grid p{line-height:1.45}
+  .qwall__i{line-height:1.35}
+}
+
+/* ==========================================================
+   נייד, סולם טיפוגרפי אחיד. נמדד ברוחב 375 ונקבע במפורש
+   כדי שלא יישארו שאריות של clamp מרמות קודמות.
+   כותרת מקטע 25 · כותרת פריט 15.5 · גוף 13.5 · תווית 12
+   ========================================================== */
+@media (max-width:719px){
+  .h-lg,.fp-row__t h2,.shead__h,.prose h2{font-size:25px;line-height:1.18}
+  h1.h-xl,.hero__h--one{font-size:29px;line-height:1.16}
+
+  /* כותרות פריט */
+  #services .svc-mini__t b,
+  #process .stepc h3,
+  #values .why__grid h3,
+  #press .press__h,
+  .stepc h3{font-size:15.5px;line-height:1.35;font-weight:700}
+
+  /* טקסט גוף */
+  #services .svc-mini__t>span,
+  #process .stepc p,
+  #values .why__grid p,
+  #about .lead,.fp-row__t p,.prose p,
+  .lead{font-size:13.5px;line-height:1.5;font-weight:400}
+
+  /* פריטי ניווט ורשימות */
+  .qwall__i{font-size:14px;font-weight:500;line-height:1.35}
+  .moments li{font-size:12.5px;font-weight:600;line-height:1.3}
+  .chip{font-size:13.5px}
+  .btn{font-size:14px}
+
+  /* תוויות קטנות */
+  #press .press__o{font-size:13.5px;font-weight:700}
+  #press .press__kind,#press .press__meta{font-size:12px}
+  .stats__c dd{font-size:14.5px;font-weight:700}
+  .stats__c dt{font-size:11.5px}
+  .tag{font-size:11.5px}
+  .more__btn,.qwall__btn{font-size:13.5px}
+}
+
+/* ==========================================================
+   נייד: האייקון מעל שם השירות, והמבורגר לא צמוד ללוגו
+   ========================================================== */
+@media (max-width:719px){
+  #services .svc-mini{flex-direction:column;align-items:center;gap:9px;
+    padding:15px 14px}
+  #services .svc-ic{align-self:center;margin:0}
+  #services .svc-ic img{inline-size:40px;block-size:40px}
+  #services .svc-mini__t{text-align:center;flex:0 1 auto}
+  #services .svc-mini__t>span{margin-top:3px;max-inline-size:30ch;margin-inline:auto}
+
+  .nav__bar{padding-inline:10px}
+  .brand{max-inline-size:calc(100% - 118px)}
+  .burger{left:10px}
+
+  /* הלוגו בפוטר במרכז */
+  .footer__plate{display:block;margin-inline:auto;inline-size:max-content}
+  .footer__grid>*:first-child{text-align:center}
+}
+
+/* הערך הראשון מודגש רק בדסקטופ. בנייד הוא חוזר לסולם האחיד */
+@media (max-width:719px){
+  #values .why__grid li:first-child h3{font-size:15.5px}
+  #values .why__grid li:first-child p{font-size:13.5px;padding-inline-start:0}
+  /* כותרת ״נעים להכיר״ באותו גודל ככל כותרות המקטע */
+  #about .h-lg.h-stack{font-size:25px;line-height:1.18}
+}
+
+/* ==========================================================
+   התמונה במקטע ״מה זה תכנון פיננסי״ נראית במלואה, בלי חיתוך
+   ========================================================== */
+.fp-row__i img{inline-size:100%;block-size:auto;max-block-size:none;object-fit:initial}
+@media (max-width:719px){
+  .fp-row__i{margin-inline:auto;max-inline-size:100%}
+  .fp-row__i img{inline-size:100%;block-size:auto;border-radius:16px}
+}
+
+
+/* ==========================================================
+   רצועת האישורים: אייקון עדין מעל כל ערך
+   ========================================================== */
+.stats__ic{order:0;display:grid;place-items:center;
+  inline-size:38px;block-size:38px;border-radius:50%;
+  margin:0 auto 10px;
+  background:rgba(17,78,54,.07);
+  color:var(--green,#114E36);
+  transition:background .25s ease,transform .25s ease}
+.stats__ic svg{inline-size:19px;block-size:19px;stroke-width:1.6}
+.stats__c:hover .stats__ic{background:rgba(17,78,54,.13);transform:translateY(-2px)}
+.stats__c{text-align:center}
+
+@media (max-width:719px){
+  .stats__ic{inline-size:32px;block-size:32px;margin-block-end:7px}
+  .stats__ic svg{inline-size:16px;block-size:16px}
+}
+
+/* ==========================================================
+   מן העיתונות: לוגו הגוף במקום שמו (אפור עדין, צבע במעבר עכבר)
+   ========================================================== */
+.press__o--logo{display:inline-flex;align-items:center}
+.press__o--logo img{block-size:22px;inline-size:auto;max-inline-size:108px;
+  object-fit:contain;display:block;
+  filter:grayscale(1) contrast(.9);opacity:.72;
+  transition:filter .25s ease,opacity .25s ease}
+.press__card:hover .press__o--logo img{filter:none;opacity:1}
+@media (max-width:719px){
+  .press__o--logo img{block-size:19px;max-inline-size:92px}
+}
+/* סמל מרובע מאוזן מול סמלי טקסט רחבים */
+.press__o--logo img[alt="גלובס"]{block-size:25px}
+@media (max-width:719px){.press__o--logo img[alt="גלובס"]{block-size:22px}}
+
+/* ==========================================================
+   נייד: התמונה האישית והכותרת מגיעות יחד, בלי חצי פריים
+   ========================================================== */
+@media (max-width:719px){
+  #about{padding-block-start:24px;scroll-margin-block-start:72px}
+  #about .about__grid{gap:12px}
+  #about .portrait{max-inline-size:188px}
+  #about .h-lg.h-stack{margin-block-start:0}
+}
+
+/* נייד: קיצורי הדרך בהירו יורדים. השירותים מופיעים ממילא בהמשך העמוד */
+@media (max-width:719px){
+  .hero .chips{display:none}
+}
+
+/* ==========================================================
+   דסקטופ: מקטע השירותים. היררכיה, יישור לימין, פחות תבנית
+   ========================================================== */
+@media (min-width:900px){
+
+
+  /* הכרטיסים */
+  #services .svc-minis{display:grid;grid-template-columns:repeat(2,1fr);
+    gap:18px;max-inline-size:1080px;align-items:stretch}
+  #services .svc-mini{display:grid;grid-template-columns:auto 1fr;
+    align-items:start;align-content:start;gap:0 18px;text-align:start;
+    padding:26px 28px 22px;border-radius:16px;border:1px solid var(--line);
+    background:#fff;position:relative;overflow:hidden}
+  #services .svc-mini:last-child{grid-column:auto}
+  #services .svc-mini::before{content:"";position:absolute;inset-block-start:0;
+    inset-inline:0;block-size:3px;background:var(--gold-grad);
+    transform:scaleX(0);transform-origin:right;
+    transition:transform .5s var(--ease)}
+  #services .svc-mini:hover::before{transform:scaleX(1)}
+  #services .svc-mini:hover{transform:none;box-shadow:var(--shadow-sm)}
+  #services .svc-ic{align-self:start;margin:2px 0 0}
+  #services .svc-ic img{inline-size:38px!important;block-size:38px!important;opacity:.9}
+  #services .svc-mini__t{text-align:start;grid-column:2}
+  #services .svc-mini__t b{display:block;font-size:1.18rem;font-weight:700;
+    color:var(--green);margin-block-end:6px}
+  #services .svc-mini__t>span{display:block;max-inline-size:42ch;margin:0;
+    color:var(--muted);font-size:.95rem;line-height:1.6}
+  #services .svc-mini__c{display:none}
+  #services .svc-mini::after{content:"לפרטים ←";grid-column:2;
+    margin-block-start:14px;font-size:.87rem;font-weight:600;
+    color:var(--gold-ink);opacity:.8;
+    transition:opacity .3s,transform .3s var(--ease)}
+  #services .svc-mini:hover::after{opacity:1;transform:translateX(-4px)}
+
+  /* כרטיס הדגל: שורה אחת רחבה, מעוגלת וחמה */
+  #services .svc-mini[href$="financial-planning.html"]{
+    grid-column:1/-1;grid-template-columns:auto 1fr auto;
+    align-items:center;align-content:center;gap:0 22px;
+    padding:22px 30px;border-radius:22px;
+    background:linear-gradient(104deg,#143A2A 0%,#17503A 58%,#1C6244 100%);
+    border:1px solid rgba(216,190,134,.3);
+    box-shadow:inset 0 1px 0 rgba(216,190,134,.14)}
+  #services .svc-mini[href$="financial-planning.html"] .svc-ic img{
+    inline-size:46px!important;block-size:46px!important;
+    filter:invert(1) brightness(1.7);opacity:.92}
+  #services .svc-mini[href$="financial-planning.html"] .svc-mini__t b{
+    color:#fff;font-size:1.34rem;margin-block-end:3px}
+  #services .svc-mini[href$="financial-planning.html"] .svc-mini__t>span{
+    color:rgba(255,255,255,.78);font-size:.98rem;max-inline-size:none}
+  #services .svc-mini[href$="financial-planning.html"]::after{
+    grid-column:3;margin:0;align-self:center;white-space:nowrap;
+    color:var(--gold-2);opacity:.95;font-size:.92rem}
+  #services .svc-mini[href$="financial-planning.html"]::before{
+    background:linear-gradient(90deg,transparent,var(--gold-2),transparent)}
+}
+
+/* ==========================================================
+   דסקטופ: יישור לימין והיררכיה בשאר מקטעי הדף הראשי
+   ========================================================== */
+@media (min-width:900px){
+
+  /* ---- "למה אני": שתי עמודות מיושרות לימין עם קווי הפרדה ---- */
+  #values .why__grid{max-inline-size:1000px;margin-inline:auto;
+    gap:0;border-block-start:1px solid var(--line)}
+  #values .why__grid li{text-align:start;padding:26px 0 24px;
+    border-block-end:1px solid var(--line)}
+  #values .why__grid li:nth-child(odd){padding-inline-end:46px;
+    border-inline-end:1px solid var(--line)}
+  #values .why__grid li:nth-child(even){padding-inline-start:46px}
+  #values .why__grid h3{justify-content:flex-start;text-align:start}
+  #values .why__grid p{margin-inline:0;text-align:start;max-inline-size:44ch}
+
+  /* ---- "איך זה עובד": טקסט לימין, קו זהב דק מעל כל שלב ---- */
+  #process .stepc{text-align:start;padding-block-start:18px}
+  #process .stepc::after{content:"";position:absolute;inset-block-start:0;
+    inset-inline-start:0;inline-size:26px;block-size:2px;border-radius:2px;
+    background:var(--gold-grad);opacity:.85}
+  #process .stepc p{margin-inline:0;max-inline-size:26ch;text-align:start}
+  #process .stepc:not(:last-child)::before{inset-block-start:26px;translate:0 0}
+
+  /* ---- מן העיתונות: כותרת הכתבה לימין ---- */
+  #press .press__card{text-align:start;align-items:stretch}
+  #press .press__h{text-align:start}
+  #press .press__top{justify-content:space-between}
+
+  /* ---- "מה תכנון פיננסי נותן" ---- */
+  .fp-ben{text-align:start}
+  .fp-ben p{margin-inline:0;max-inline-size:38ch}
+}
+
+/* ==========================================================
+   אייקונים בולטים יותר
+   ========================================================== */
+/* רצועת האישורים */
+.stats__ic{inline-size:46px;block-size:46px;
+  background:rgba(17,78,54,.11);margin-block-end:12px}
+.stats__ic svg{inline-size:24px;block-size:24px;stroke-width:1.8}
+.stats__c:hover .stats__ic{background:rgba(17,78,54,.18)}
+@media (max-width:719px){
+  .stats__ic{inline-size:38px;block-size:38px;margin-block-end:8px}
+  .stats__ic svg{inline-size:20px;block-size:20px}
+}
+
+/* אייקוני השירותים */
+.svc-ic img{opacity:1}
+@media (min-width:900px){
+  #services .svc-ic img{inline-size:50px!important;block-size:50px!important;opacity:1}
+  #services .svc-mini[href$="financial-planning.html"] .svc-ic img{
+    inline-size:58px!important;block-size:58px!important;opacity:1}
+}
+@media (max-width:719px){
+  #services .svc-ic img{inline-size:46px!important;block-size:46px!important}
+}
+
+/* הווי של "למה אני" */
+#values .why__grid h3::before{inline-size:26px!important;block-size:26px!important;
+  background-size:26px 26px!important}
+#values .why__grid li:first-child h3::before{inline-size:29px!important;
+  block-size:29px!important;background-size:29px 29px!important}
+#values .why__grid p{padding-inline-start:36px}
+
+/* אייקון ראש עמוד השירות */
+.mh-ic .svc-ic img{inline-size:84px;block-size:84px;opacity:1}
+@media (max-width:719px){.mh-ic .svc-ic img{inline-size:66px;block-size:66px}}
+
+/* כרטיסי השירות: איזון במקום מרכוז. הטקסט ממלא את הרוחב,
+   ו"לפרטים" יושב בקצה הנגדי כך שהכרטיס לא נראה חצי ריק */
+@media (min-width:900px){
+  #services .svc-mini__t>span{max-inline-size:none}
+  #services .svc-mini::after{justify-self:end;margin-block-start:16px}
+  #services .svc-mini{padding:24px 26px 20px}
+}
+
+/* ==========================================================
+   כרטיסי השירות בדסקטופ: תוכן ממורכז, האייקון מעל הכותרת,
+   וטקסט גדול יותר
+   ========================================================== */
+@media (min-width:900px){
+
+  /* ארבעת הכרטיסים הרגילים */
+  #services .svc-mini:not([href$="financial-planning.html"]){
+    grid-template-columns:1fr;justify-items:center;text-align:center;
+    padding:28px 26px 24px;gap:0}
+  #services .svc-mini:not([href$="financial-planning.html"]) .svc-ic{
+    grid-column:1;margin:0 0 14px}
+  #services .svc-mini:not([href$="financial-planning.html"]) .svc-mini__t{
+    grid-column:1;text-align:center}
+  #services .svc-mini:not([href$="financial-planning.html"]) .svc-mini__t b{
+    font-size:1.24rem;margin-block-end:8px}
+  #services .svc-mini:not([href$="financial-planning.html"]) .svc-mini__t>span{
+    font-size:1.02rem;line-height:1.62;max-inline-size:34ch;margin-inline:auto}
+  #services .svc-mini:not([href$="financial-planning.html"])::after{
+    grid-column:1;justify-self:center;margin-block-start:16px;font-size:.93rem}
+
+  /* כרטיס הדגל: נשאר שורה רחבה, רק הטקסט גדל */
+  #services .svc-mini[href$="financial-planning.html"] .svc-mini__t>span{
+    font-size:1.04rem}
+  #services .svc-mini[href$="financial-planning.html"]::after{font-size:.97rem}
+}
+
+/* כרטיס הדגל: אותו מקצב כמו השאר, ממורכז, בלי חלל באמצע */
+@media (min-width:900px){
+  #services .svc-mini[href$="financial-planning.html"]{
+    grid-template-columns:1fr;justify-items:center;text-align:center;
+    gap:0;padding:30px 32px 26px}
+  #services .svc-mini[href$="financial-planning.html"] .svc-ic{
+    grid-column:1;margin:0 0 12px}
+  #services .svc-mini[href$="financial-planning.html"] .svc-ic img{
+    inline-size:62px!important;block-size:62px!important}
+  #services .svc-mini[href$="financial-planning.html"] .svc-mini__t{
+    grid-column:1;text-align:center}
+  #services .svc-mini[href$="financial-planning.html"] .svc-mini__t b{
+    font-size:1.62rem;margin-block-end:8px}
+  #services .svc-mini[href$="financial-planning.html"] .svc-mini__t>span{
+    font-size:1.06rem;max-inline-size:58ch;margin-inline:auto}
+  #services .svc-mini[href$="financial-planning.html"]::after{
+    grid-column:1;justify-self:center;margin-block-start:16px}
+}
+
+/* ==========================================================
+   "מתי אנשים פונים אליי": משפט אחד במקום רשימת תגיות
+   ========================================================== */
+.moments-line{max-inline-size:62ch;margin:16px auto 0;
+  font-size:1.06rem;line-height:1.72;color:var(--muted);text-align:center}
+@media (max-width:719px){
+  .moments-line{font-size:.95rem;line-height:1.6;margin-block-start:12px;
+    max-inline-size:38ch}
+}
+
+/* ==========================================================
+   "מתי אנשים פונים אליי": לוח אחד מודגש, פריטים קצרים
+   ========================================================== */
+.moments--panel{display:grid;gap:12px 26px;margin:20px auto 0;
+  max-inline-size:900px;padding:22px 26px;
+  grid-template-columns:repeat(2,1fr);
+  background:#fff;border:1px solid var(--line);border-radius:18px;
+  box-shadow:var(--shadow-sm)}
+@media (min-width:900px){.moments--panel{grid-template-columns:repeat(4,1fr)}}
+.moments--panel li{display:flex;align-items:center;justify-content:flex-start;
+  gap:9px;padding:0;background:none;border:0;border-radius:0;
+  text-align:start;font-size:1rem;font-weight:600;color:var(--green);
+  line-height:1.3}
+.moments--panel li:hover{background:none;border:0}
+.moments--panel li::before{content:"";display:block!important;flex:none;
+  inline-size:7px;block-size:7px;rotate:45deg;border-radius:1px;
+  background:var(--gold);position:static;translate:none}
+@media (max-width:719px){
+  .moments--panel{gap:10px 14px;padding:16px 16px;margin-block-start:14px;
+    border-radius:14px}
+  .moments--panel li{font-size:.86rem;gap:7px;line-height:1.25}
+  .moments--panel li::before{inline-size:6px;block-size:6px}
+}
+/* ביטול כללים ישנים של ענן התגיות */
+.moments--panel li::after{content:none!important}
+.moments--panel li::before{position:static!important;translate:none!important;
+  inset:auto!important;margin:0!important;border:0!important}
+
+/* ==========================================================
+   במקום אייקונים: קו זהב קצר. בכרטיסים ובראש עמודי השירות
+   ========================================================== */
+.svc-rule{display:block;inline-size:34px;block-size:2px;border-radius:2px;
+  background:var(--gold-grad);margin:0 auto 14px;
+  transition:inline-size .4s var(--ease)}
+.svc-mini:hover .svc-rule{inline-size:52px}
+
+.mh-ic .svc-rule{inline-size:44px;block-size:3px;margin:0 0 20px}
+
+@media (min-width:900px){
+  #services .svc-mini .svc-rule{margin-block-end:16px}
+  #services .svc-mini[href$="financial-planning.html"] .svc-rule{
+    inline-size:46px;background:linear-gradient(114deg,#D8BE86,#F1E9D6);
+    margin-block-end:16px}
+  #services .svc-mini[href$="financial-planning.html"]:hover .svc-rule{inline-size:68px}
+}
+@media (max-width:719px){
+  .svc-rule{inline-size:30px;margin-block-end:11px}
+  .mh-ic .svc-rule{inline-size:38px;margin-block-end:16px}
+}
