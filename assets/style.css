@@ -396,7 +396,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:60px;bo
 .post__body{padding:21px;display:flex;flex-direction:column;gap:9px;flex:1}
 .tag{align-self:flex-start;font-size:.78rem;font-weight:600;color:var(--gold-ink);
   background:rgba(181,153,94,.13);padding:5px 12px;border-radius:60px}
-.post h3{font-size:1.06rem;font-weight:700;line-height:1.32}
+.post h2{font-size:1.06rem;font-weight:700;line-height:1.32}
 .post time{font-size:.82rem;color:var(--muted);margin-top:auto}
 
 /* ---------- contact ---------- */
@@ -589,7 +589,7 @@ html.js .wipe.in>*{opacity:1;animation:faded 1s ease-in-out}
   background:rgba(181,153,94,.13);color:var(--green);transition:.35s}
 .svc-card:hover .svc-card__i{background:var(--gold-grad);color:#fff}
 .svc-card__i svg{width:24px;height:24px}
-.svc-card h3{font-size:1.2rem;font-weight:700;margin-bottom:8px}
+.svc-card h2,.svc-card h3{font-size:1.2rem;font-weight:700;margin-bottom:8px}
 .svc-card p{font-size:.92rem;color:var(--muted);margin-bottom:16px}
 .svc-card .arrow-link{margin-top:auto}
 .ticker__go{font-size:.86rem;font-weight:600;color:var(--gold)}
@@ -912,7 +912,7 @@ a.post:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
   border:1px solid rgba(216,190,134,.28)}
 .fp-step__n{display:inline-block;font-size:.82rem;font-weight:700;letter-spacing:.12em;
   color:var(--gold-ink);margin-bottom:9px}
-.fp-step__t h3{font-size:1.25rem;font-weight:700;color:#fff;margin-bottom:11px}
+.fp-step__t h2,.fp-step__t h3{font-size:1.25rem;font-weight:700;color:#fff;margin-bottom:11px}
 .fp-step__t p{color:var(--muted-light);line-height:1.8}
 
 .fp-edges{display:grid;gap:18px;text-align:center}
@@ -1324,7 +1324,7 @@ p,li,dd,h1,h2,h3,h4,blockquote,figcaption,.lead,.tbl td,.tbl th{overflow-wrap:br
 .fg__s{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;
   gap:12px;min-height:44px}
 .fg__s::-webkit-details-marker{display:none}
-.fg__s h4{margin:0}
+.fg__s h2{margin:0}
 .fg__i{position:relative;width:26px;height:26px;flex:none;display:none}
 .fg__i i{position:absolute;inset:0;margin:auto;background:var(--gold-2);border-radius:2px;
   transition:opacity .35s var(--ease),transform .45s var(--ease)}
@@ -1343,7 +1343,7 @@ p,li,dd,h1,h2,h3,h4,blockquote,figcaption,.lead,.tbl td,.tbl th{overflow-wrap:br
   .footer__about{font-size:.84rem;margin-top:13px}
   .fg{border-bottom:1px solid rgba(216,190,134,.18)}
   .fg__s{padding-block:15px}
-  .fg__s h4{margin:0;font-size:.95rem}
+  .fg__s h2{margin:0;font-size:.95rem}
   .fg__i{display:block}
   .fg__c{padding-bottom:10px}
   .footer li a,.footer li button{min-height:42px;font-size:.88rem}
@@ -3026,4 +3026,115 @@ html.a11y-nomotion .lineup>span{animation:none;transform:none;opacity:1}
 @media (min-width:900px){
   .about__grid{grid-template-columns:1.05fr 1fr;gap:54px}
   #about .portrait{max-inline-size:none}
+}
+
+/* ==========================================================
+   תחושת אפליקציה בנייד: בלי הבהוב בלחיצה, בלי זום על שדות,
+   בלי עיכוב מגע ובלי גלילה שנגררת להורה
+   ========================================================== */
+
+/* 1. הבהוב כחול/אפור של מערכת ההפעלה בכל נגיעה */
+html{-webkit-tap-highlight-color:transparent}
+a,button,label,summary,.chip,.qwall__i,.svc-mini,.post,.press__card{
+  -webkit-tap-highlight-color:transparent}
+
+/* 2. סף 16px: מתחת לזה ספארי מזניק את כל הדף בפוקוס על שדה.
+   זו הסיבה שהמחשבונים "קפצו" בנגיעה באייפון. */
+input,select,textarea{font-size:16px}
+.field__num{font-size:16px}
+@media (min-width:720px){
+  .field__num{font-size:.97rem}
+}
+
+/* 3. ביטול עיכוב הלחיצה ומחוות זום כפול על אלמנטים אינטראקטיביים */
+a,button,label,summary,input,select,textarea,.chip,.qwall__i{
+  touch-action:manipulation}
+
+/* 4. גלילה שלא נגררת לדף שמאחור ובלי אפקט הגומי בקצה */
+html,body{overscroll-behavior-y:none}
+.press,.moments--panel{overscroll-behavior-x:contain}
+
+/* 5. בורר מספרים: להסתיר את החיצים הקטנים, הם לא נוחים במגע */
+.field__num::-webkit-outer-spin-button,
+.field__num::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.field__num{-moz-appearance:textfield;appearance:textfield}
+
+/* ==========================================================
+   מצבי ריחוף תקועים במסך מגע.
+   בטלפון אין עכבר, ולכן אחרי נגיעה ה-:hover נשאר דלוק עד
+   שנוגעים במקום אחר: הכרטיס נשאר מורם עם צל. התנועה נשמרת
+   רק למכשירים שבאמת יש להם מצביע.
+   ========================================================== */
+@media (hover:none){
+  #process .stepc:hover,
+  #services .svc-mini:hover,
+  .a11y-btn:hover,
+  .arrow-link:hover,
+  .brand:hover,
+  .btn:hover,
+  .card:hover,
+  .chip:hover,
+  .ck__opt:hover,
+  .contact__card:hover,
+  .faq__b:hover,
+  .fp-ben:hover,
+  .hub-card:hover,
+  .hubrow:hover,
+  .incl li:hover,
+  .menu__toggle:hover,
+  .mh-photo:hover,
+  .post:hover,
+  .press a:hover,
+  .press__card:hover,
+  .qwall__i:hover,
+  .rail-nav button:hover,
+  .socials a:hover,
+  .stats__c:hover,
+  .svc-card:hover,
+  .svc-mini:hover,
+  .val:hover,
+  .wa-tab:hover{
+    transform:none;
+    box-shadow:none;
+    translate:none;
+    scale:none}
+
+  /* הכרטיסים חוזרים לצל המנוחה שלהם ולא לאפס */
+  .card:hover,.post:hover,.svc-card:hover,.press__card:hover,
+  .contact__card:hover,.hub-card:hover{box-shadow:var(--shadow-sm)}
+
+  /* הקו והאייקונים לא נמתחים בנגיעה */
+  .svc-mini:hover .svc-rule{inline-size:34px}
+  .stats__c:hover .stats__ic{background:rgba(17,78,54,.11);transform:none}
+  #services .svc-mini:hover::before{transform:scaleX(0)}
+  .press__card:hover .press__o--logo img{opacity:.8}
+
+  /* במקום ריחוף: משוב מיידי ללחיצה עצמה */
+  .btn:active{transform:translateY(1px)}
+  .card:active,.post:active,.svc-card:active,.svc-mini:active,
+  .press__card:active,.qwall__i:active{opacity:.72}
+}
+
+/* ==========================================================
+   אורך שורה. נמדד: 40 תווים לשורה בשני המקטעים הגדולים,
+   מול 60–75 שנחשב נוח לקריאה. הטקסט מקבל יותר רוחב מהתמונה.
+   ========================================================== */
+@media (min-width:900px){
+  .fp-row{grid-template-columns:1.32fr .88fr;gap:52px}
+  .fp-row__t p{max-inline-size:62ch}
+}
+
+/* ניקוי חללים שנשארו אחרי הסרת האייקונים */
+.stats__ic{display:none}
+.svc-card__i,.fp-edge__i,.hb-check__i{display:none}
+.svc-card{padding-block-start:26px}
+.side__list a{gap:0}
+.incl li,.pts li{padding-inline-start:0}
+.cred-cell{gap:0}
+
+/* "למה אני": גם הווי בעיגול הוא אייקון. יורד, והכותרת נושאת את המשקל */
+#values .why__grid h3::before{display:none!important}
+#values .why__grid p{padding-inline-start:0!important;padding-inline-end:0!important}
+@media (max-width:719px){
+  #values .why__grid p{padding-inline-end:24px!important}
 }
